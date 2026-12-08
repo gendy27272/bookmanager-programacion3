@@ -1,0 +1,33 @@
+:root { --bm-sidebar-w: 250px; --bm-primary: #4e73df; --bm-dark: #224abe; }
+body { background: #f4f6fb; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; }
+#sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--bm-sidebar-w); z-index: 1030;
+  background: linear-gradient(180deg, var(--bm-primary) 10%, var(--bm-dark) 100%);
+  display: flex; flex-direction: column; transition: transform .25s ease;
+}
+#sidebar .brand { color: #fff; font-weight: 800; letter-spacing: .05rem; padding: 1.4rem 1.2rem; text-decoration: none; display: flex; align-items: center; gap: .6rem; font-size: 1.15rem; }
+#sidebar hr { border-color: rgba(255,255,255,.2); margin: 0 1rem .8rem; }
+#sidebar .nav-link { color: rgba(255,255,255,.8); padding: .85rem 1.3rem; font-weight: 600; display: flex; align-items: center; gap: .7rem; }
+#sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.08); }
+#sidebar .nav-link.active { color: #fff; background: rgba(255,255,255,.18); border-left: 4px solid #fff; padding-left: calc(1.3rem - 4px); }
+#sidebar .sidebar-heading { color: rgba(255,255,255,.5); font-size: .7rem; text-transform: uppercase; font-weight: 800; padding: .8rem 1.3rem .3rem; }
+#content-wrapper { margin-left: var(--bm-sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { background: #fff; box-shadow: 0 .15rem 1.75rem rgba(58,59,69,.1); padding: .8rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+main { flex: 1; padding: 1.5rem; }
+.card { border: 0; box-shadow: 0 .15rem 1.75rem rgba(58,59,69,.12); }
+.card-header { background: #f8f9fc; border-bottom: 1px solid #e3e6f0; font-weight: 700; color: var(--bm-primary); }
+.stat-card { border-left: .25rem solid var(--bm-primary); }
+.stat-card.green { border-left-color: #1cc88a; }
+.stat-card.cyan { border-left-color: #36b9cc; }
+.stat-card.yellow { border-left-color: #f6c23e; }
+.stat-label { font-size: .72rem; font-weight: 800; text-transform: uppercase; color: var(--bm-primary); }
+.stat-card.green .stat-label { color: #1cc88a; } .stat-card.cyan .stat-label { color: #36b9cc; } .stat-card.yellow .stat-label { color: #f6c23e; }
+.stat-value { font-size: 1.6rem; font-weight: 800; color: #5a5c69; }
+.stat-icon { font-size: 2rem; color: #dddfeb; }
+.table thead th { background: #f8f9fc; white-space: nowrap; }
+footer.page-footer { padding: 1rem; text-align: center; color: #858796; font-size: .85rem; }
+@media (max-width: 991.98px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.show { transform: translateX(0); }
+  #content-wrapper { margin-left: 0; }
+}
